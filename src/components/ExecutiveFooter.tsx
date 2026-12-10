@@ -16,6 +16,11 @@ import { LineIcon } from "@/components/icons/LineIcon";
 import { WeChatIcon } from "@/components/icons/WeChatIcon";
 import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
+import {
+  getResumePdfFilename,
+  getResumePdfHref,
+  resumeTranslations,
+} from "@/data/resumeTranslations";
 import type { Locale } from "@/data/translations";
 
 const FOOTER_COPY: Record<
@@ -157,6 +162,15 @@ export function ExecutiveFooter() {
                 <WeChatIcon className="h-4 w-4 shrink-0" />
                 <span>{footer.wechatBtn}</span>
               </button>
+
+              <a
+                href={getResumePdfHref(locale)}
+                download={getResumePdfFilename(locale)}
+                className="inline-flex items-center gap-2 rounded-xl border border-sky-300/40 bg-sky-400/18 px-4 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-sky-400/28 sm:text-sm"
+              >
+                <Download className="h-4 w-4 text-sky-200" />
+                <span>{resumeTranslations[locale].downloadButtonLabel}</span>
+              </a>
             </div>
           </div>
 

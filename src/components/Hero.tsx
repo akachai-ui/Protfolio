@@ -22,6 +22,11 @@ import { WeChatIcon } from "@/components/icons/WeChatIcon";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { portfolioData } from "@/data/portfolio";
+import {
+  getResumePdfFilename,
+  getResumePdfHref,
+  resumeTranslations,
+} from "@/data/resumeTranslations";
 import { calculateAge } from "@/data/translations";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -30,9 +35,10 @@ export function Hero() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [activeEduIndex, setActiveEduIndex] = useState(0);
   const { profile } = portfolioData;
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const h = t.hero;
   const edu = t.education;
+  const resumeLabel = resumeTranslations[locale].downloadButtonLabel;
   const currentAge = calculateAge();
 
   const higherItems = edu.items.filter((item) => !item.isFoundation);
@@ -240,6 +246,15 @@ export function Hero() {
                     <WeChatIcon className="h-5 w-5 shrink-0" />
                     <span>{h.actions.wechat}</span>
                   </button>
+
+                  <a
+                    href={getResumePdfHref(locale)}
+                    download={getResumePdfFilename(locale)}
+                    className="inline-flex items-center gap-2 rounded-xl border border-blue-900/25 bg-blue-50/90 px-4 py-2.5 text-sm font-semibold text-blue-950 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-900/45 hover:bg-blue-100/80 hover:shadow-xs active:translate-y-0"
+                  >
+                    <Download className="h-4 w-4 text-blue-900" />
+                    <span>{resumeLabel}</span>
+                  </a>
                 </div>
               </div>
             </SpotlightCard>
