@@ -4,6 +4,7 @@ import { ExperienceSection } from "@/components/ExperienceSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { DbdAnalyticsSection } from "@/components/DbdAnalyticsSection";
 import { ExecutiveFooter } from "@/components/ExecutiveFooter";
+import { FloatingHrDock } from "@/components/FloatingHrDock";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <DbdAnalyticsSection />
       </main>
       <ExecutiveFooter />
+      <FloatingHrDock />
     </div>
   );
 }

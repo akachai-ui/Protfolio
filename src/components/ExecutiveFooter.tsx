@@ -105,7 +105,7 @@ export function ExecutiveFooter() {
 
   return (
     <>
-      <footer className="relative border-t border-slate-200/80 px-4 pt-6 pb-8 sm:px-6 lg:px-8">
+      <footer className="relative border-t border-slate-200/80 px-4 pt-6 pb-24 sm:px-6 sm:pb-28 lg:px-8">
         <div className="bg-executive-panel relative overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-8">
           <div
             aria-hidden="true"
