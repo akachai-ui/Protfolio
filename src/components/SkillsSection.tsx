@@ -79,7 +79,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative flex min-h-screen w-full flex-col justify-center border-t border-slate-200/80 px-4 pt-20 pb-6 sm:px-6 lg:px-8 lg:pt-[70px] lg:pb-4"
+      className="relative flex w-full flex-col justify-center border-t border-slate-200/80 px-3.5 py-10 sm:px-6 sm:pt-20 sm:pb-6 lg:min-h-screen lg:px-8 lg:pt-[70px] lg:pb-4"
     >
       <div className="flex w-full flex-col gap-3">
         {/* Compact Single-Row Executive Section Header */}
@@ -130,7 +130,7 @@ export function SkillsSection() {
                   viewBox="0 0 360 220"
                   role="img"
                   aria-label={data.radarTitle}
-                  className="h-auto w-full max-w-[300px] overflow-visible"
+                  className="h-auto w-full max-w-[270px] overflow-visible sm:max-w-[300px]"
                 >
                   {/* Concentric Diamond Rings */}
                   {ringLevels.map((lvl) => {
@@ -253,7 +253,7 @@ export function SkillsSection() {
               </p>
 
               {/* Quick Axis Switcher Pills */}
-              <div className="mt-2 grid grid-cols-4 gap-1.5 border-t border-white/12 pt-2">
+              <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-white/12 pt-2 sm:grid-cols-4">
                 {data.pillars.map((p) => {
                   const on = p.id === activeId;
                   return (
@@ -261,7 +261,7 @@ export function SkillsSection() {
                       key={p.id}
                       type="button"
                       onClick={() => setActiveId(p.id)}
-                      className={`cursor-pointer rounded-lg py-1 text-center text-[11px] font-semibold transition-all ${
+                      className={`cursor-pointer rounded-lg py-1.5 text-center text-[11px] font-semibold transition-all active:scale-95 sm:py-1 ${
                         on
                           ? "bg-white text-slate-900 shadow-xs"
                           : "bg-white/10 text-blue-100 hover:bg-white/20"

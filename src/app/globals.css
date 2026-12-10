@@ -15,10 +15,28 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Hide scrollbars cleanly on touch swipe rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Polite Executive Navy Ambient Mesh Background */
@@ -30,6 +48,12 @@ section[id] {
     radial-gradient(at 85% 85%, rgba(219, 234, 254, 0.45) 0px, transparent 45%),
     linear-gradient(180deg, #f8fafc 0%, #ffffff 48%, #f8fafc 100%);
   background-attachment: fixed;
+}
+
+@media (max-width: 1023px) {
+  .bg-executive-mesh {
+    background-attachment: scroll;
+  }
 }
 
 /* Executive Navy Primary Gradient */
@@ -68,6 +92,12 @@ section[id] {
   transform: translateY(-2px);
   border-color: rgba(30, 58, 138, 0.22);
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), 0 18px 34px -12px rgba(30, 58, 138, 0.16);
+}
+
+@media (hover: none) {
+  .executive-card:hover {
+    transform: none;
+  }
 }
 
 /* Cursor-Following Spotlight Surface */

@@ -458,7 +458,7 @@ export function DbdAnalyticsSection() {
                 onChange={(e) =>
                   handleSectorChange(e.target.value as "all" | SectorId)
                 }
-                className="w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 py-1.5 pr-3 pl-8 text-xs font-semibold text-slate-800 transition-colors focus:border-blue-800 focus:bg-white focus:outline-none"
+                className="w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 py-2 pr-3 pl-8 text-base font-semibold text-slate-800 transition-colors focus:border-blue-800 focus:bg-white focus:outline-none sm:py-1.5 sm:text-xs"
               >
                 <option value="all">{copy.allSectors}</option>
                 {SECTOR_ORDER.map((sId) => (
@@ -476,7 +476,7 @@ export function DbdAnalyticsSection() {
                 aria-label={copy.regionLabel}
                 value={region}
                 onChange={(e) => handleRegionChange(e.target.value as RegionId)}
-                className="w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 py-1.5 pr-3 pl-8 text-xs font-semibold text-slate-800 transition-colors focus:border-blue-800 focus:bg-white focus:outline-none"
+                className="w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 py-2 pr-3 pl-8 text-base font-semibold text-slate-800 transition-colors focus:border-blue-800 focus:bg-white focus:outline-none sm:py-1.5 sm:text-xs"
               >
                 {REGION_ORDER.map((rId) => (
                   <option key={rId} value={rId}>
@@ -495,7 +495,7 @@ export function DbdAnalyticsSection() {
                 onChange={(e) =>
                   handleTierChange(e.target.value as CapitalTierId)
                 }
-                className="w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 py-1.5 pr-3 pl-8 text-xs font-semibold text-slate-800 transition-colors focus:border-blue-800 focus:bg-white focus:outline-none"
+                className="w-full cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 py-2 pr-3 pl-8 text-base font-semibold text-slate-800 transition-colors focus:border-blue-800 focus:bg-white focus:outline-none sm:py-1.5 sm:text-xs"
               >
                 {(
                   [
@@ -527,7 +527,7 @@ export function DbdAnalyticsSection() {
                     setSearch(e.target.value);
                   }}
                   placeholder={copy.searchPlaceholder}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-800 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-8 text-base text-slate-800 placeholder:text-slate-400 focus:border-blue-800 focus:outline-none sm:py-1.5 sm:text-xs"
                 />
               </div>
               {hasActiveFilter && (
@@ -535,7 +535,7 @@ export function DbdAnalyticsSection() {
                   type="button"
                   onClick={handleReset}
                   title={copy.resetBtn}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-blue-800/30 hover:bg-blue-50 hover:text-blue-900"
+                  className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors active:scale-95 hover:border-blue-800/30 hover:bg-blue-50 hover:text-blue-900 sm:min-h-0 sm:px-2.5"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span className="hidden xl:inline">{copy.resetBtn}</span>
@@ -544,9 +544,9 @@ export function DbdAnalyticsSection() {
             </div>
           </div>
 
-          {/* 6 Quick 1-Click Interview Scenario Presets */}
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2">
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
+          {/* 6 Quick 1-Click Interview Scenario Presets (Swipeable Rail on Mobile) */}
+          <div className="no-scrollbar -mx-3 flex flex-nowrap items-center gap-1.5 overflow-x-auto border-t border-slate-100 px-3 pt-2 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-slate-500">
               <Sparkles className="h-3 w-3 text-blue-800" />
               <span>{copy.presetLabel}</span>
             </span>
@@ -558,7 +558,7 @@ export function DbdAnalyticsSection() {
                   type="button"
                   onClick={() => handleSelectSpotlight(spId)}
                   title={copy.spotlights[spId].desc}
-                  className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-all ${
+                  className={`shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all active:scale-95 sm:px-2.5 sm:py-0.5 ${
                     on
                       ? "bg-executive-gradient text-white shadow-xs"
                       : "border border-slate-200/90 bg-slate-50 text-slate-700 hover:border-blue-800/35 hover:bg-blue-50/70 hover:text-blue-950"
@@ -1001,7 +1001,7 @@ export function DbdAnalyticsSection() {
     <>
       <section
         id="analytics"
-        className="relative flex min-h-screen w-full flex-col justify-center border-t border-slate-200/80 px-4 pt-20 pb-6 sm:px-6 lg:px-8 lg:pt-[70px] lg:pb-5"
+        className="relative flex w-full flex-col justify-center border-t border-slate-200/80 px-3.5 py-10 sm:px-6 sm:pt-20 sm:pb-6 lg:min-h-screen lg:px-8 lg:pt-[70px] lg:pb-5"
       >
         {renderDashboardBody(false)}
       </section>

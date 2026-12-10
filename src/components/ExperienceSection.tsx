@@ -43,26 +43,26 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative flex min-h-screen w-full flex-col justify-center border-t border-slate-200/80 px-4 py-14 sm:px-6 lg:px-8 lg:py-16"
+      className="relative flex w-full flex-col justify-center border-t border-slate-200/80 px-3.5 py-10 sm:px-6 sm:py-14 lg:min-h-screen lg:px-8 lg:py-16"
     >
-      <div className="flex w-full flex-col gap-5">
+      <div className="flex w-full flex-col gap-4 sm:gap-5">
         {/* Section Header Bar */}
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-900/15 bg-blue-50/90 px-3.5 py-1 text-xs font-semibold tracking-wider text-blue-900 uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-900/15 bg-blue-50/90 px-3 py-1 text-[11px] font-semibold tracking-wider text-blue-900 uppercase sm:px-3.5 sm:text-xs">
               <Briefcase className="h-3.5 w-3.5" />
               <span>{data.eyebrow}</span>
             </span>
-            <h2 className="text-executive-gradient mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="text-executive-gradient mt-2.5 text-2xl font-bold tracking-tight sm:mt-3 sm:text-4xl lg:text-5xl">
               {data.title}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-slate-600 sm:mt-2 sm:text-base">
               {data.subtitle}
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <span className="rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start sm:gap-2.5">
+            <span className="rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-2xs sm:px-3.5 sm:text-xs">
               {data.rolesCountLabel}
             </span>
             <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white/90 p-1 shadow-2xs">
@@ -70,7 +70,7 @@ export function ExperienceSection() {
                 type="button"
                 onClick={() => handleStep(-1)}
                 aria-label={data.prevAria}
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-900"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors active:scale-95 hover:bg-blue-50 hover:text-blue-900 sm:h-8 sm:w-8"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -81,7 +81,7 @@ export function ExperienceSection() {
                 type="button"
                 onClick={() => handleStep(1)}
                 aria-label={data.nextAria}
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-900"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors active:scale-95 hover:bg-blue-50 hover:text-blue-900 sm:h-8 sm:w-8"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -90,7 +90,7 @@ export function ExperienceSection() {
         </div>
 
         {/* Concise HR Executive Summary Card (10-Second Decision Overview) */}
-        <SpotlightCard className="executive-card relative overflow-hidden rounded-2xl p-4 sm:p-5">
+        <SpotlightCard className="executive-card relative overflow-hidden rounded-2xl p-3.5 sm:p-5">
           <div
             aria-hidden="true"
             className="bg-executive-gradient absolute inset-y-0 left-0 z-10 w-1.5"
@@ -109,7 +109,7 @@ export function ExperienceSection() {
               {data.hrSummaryHighlights.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg border border-blue-900/12 bg-blue-50/65 px-2.5 py-1 text-[11px] font-semibold text-blue-950"
+                  className="rounded-lg border border-blue-900/12 bg-blue-50/65 px-2 py-0.5 text-[10.5px] font-semibold text-blue-950 sm:px-2.5 sm:py-1 sm:text-[11px]"
                 >
                   {tag}
                 </span>
@@ -118,10 +118,82 @@ export function ExperienceSection() {
           </div>
         </SpotlightCard>
 
+        {/* Mobile Horizontal Snap-Scroll Company Strip (Instant Detail Feedback Without Scrolling) */}
+        <div className="lg:hidden">
+          <p className="mb-2 px-1 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+            {data.selectHint}
+          </p>
+          <div
+            role="tablist"
+            aria-label={data.title}
+            className="no-scrollbar -mx-3.5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-3.5 pb-1"
+          >
+            {data.items.map((item) => {
+              const isActive = item.id === current.id;
+              const logo = COMPANY_LOGOS[item.id];
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelect(item.id)}
+                  className={`flex min-w-[158px] max-w-[175px] shrink-0 snap-start cursor-pointer items-center gap-2.5 rounded-2xl border p-2.5 text-left transition-all duration-200 active:scale-[0.98] ${
+                    isActive
+                      ? "bg-executive-gradient border-transparent text-white shadow-md"
+                      : "border-slate-200/90 bg-white/95 text-slate-800 shadow-2xs"
+                  }`}
+                >
+                  {logo && (
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white ${
+                        logo.fullBleed ? "p-0" : "p-1"
+                      } ${isActive ? "border-white/30" : "border-slate-200/80"}`}
+                    >
+                      <Image
+                        src={logo.src}
+                        alt={item.company}
+                        width={logo.width}
+                        height={logo.height}
+                        className={`h-full w-full ${
+                          logo.fullBleed ? "object-cover" : "object-contain"
+                        }`}
+                      />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className={`font-mono text-[10px] font-bold ${
+                        isActive ? "text-blue-200" : "text-blue-900"
+                      }`}
+                    >
+                      {item.shortYear}
+                    </div>
+                    <div
+                      className={`truncate text-xs font-bold leading-tight ${
+                        isActive ? "text-white" : "text-slate-900"
+                      }`}
+                    >
+                      {item.company}
+                    </div>
+                    <div
+                      className={`truncate text-[10px] ${
+                        isActive ? "text-blue-100/90" : "text-slate-500"
+                      }`}
+                    >
+                      {item.category}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Full-Width 12-Column Interactive Master-Detail Bento Grid */}
         <div className="grid w-full grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-          {/* Left Master Selector Rail (4 cols) */}
-          <SpotlightCard className="executive-card flex flex-col justify-between rounded-3xl p-4 sm:p-5 lg:col-span-4">
+          {/* Left Master Selector Rail (Desktop 4 cols) */}
+          <SpotlightCard className="executive-card hidden flex-col justify-between rounded-3xl p-4 sm:p-5 lg:col-span-4 lg:flex">
             <div className="relative z-10">
               <p className="mb-3 px-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">
                 {data.selectHint}
@@ -227,35 +299,35 @@ export function ExperienceSection() {
           <SpotlightCard
             key={current.id}
             role="tabpanel"
-            className="executive-card animate-modal-pop relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-8 lg:col-span-8"
+            className="executive-card animate-modal-pop relative flex flex-col justify-between overflow-hidden rounded-2xl p-4 sm:rounded-3xl sm:p-7 lg:col-span-8 lg:p-8"
           >
             {/* Top Executive Accent Bar */}
             <div className="bg-executive-gradient absolute inset-x-0 top-0 z-10 h-1.5" />
 
-            <div className="relative z-10 flex flex-1 flex-col justify-between gap-6">
+            <div className="relative z-10 flex flex-1 flex-col justify-between gap-5 sm:gap-6">
               <div>
                 {/* Top Meta Row */}
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900 ring-1 ring-blue-900/15">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-900 ring-1 ring-blue-900/15 sm:px-3 sm:text-xs">
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>{current.category}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-bold text-slate-700">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-bold text-slate-700 sm:px-3.5 sm:text-xs">
                     <Calendar className="h-3.5 w-3.5 text-blue-800" />
                     <span>{current.period}</span>
                   </span>
                 </div>
 
                 {/* Role & Company Header with Logo */}
-                <div className="mt-4 flex flex-wrap items-center gap-4">
+                <div className="mt-3.5 flex items-center gap-3 sm:mt-4 sm:flex-wrap sm:gap-4">
                   {currentLogo && (
                     <div
-                      className={`flex h-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs ${
+                      className={`flex h-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs sm:h-14 sm:rounded-2xl ${
                         currentLogo.wide
-                          ? "w-auto max-w-[160px] px-3 py-2"
+                          ? "w-auto max-w-[120px] px-2.5 py-1.5 sm:max-w-[160px] sm:px-3 sm:py-2"
                           : currentLogo.fullBleed
-                            ? "w-14 p-0"
-                            : "w-14 p-2"
+                            ? "w-12 p-0 sm:w-14"
+                            : "w-12 p-1.5 sm:w-14 sm:p-2"
                       }`}
                     >
                       <Image
@@ -272,23 +344,23 @@ export function ExperienceSection() {
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                    <h3 className="text-lg font-bold leading-snug tracking-tight text-slate-900 sm:text-3xl">
                       {current.role}
                     </h3>
-                    <div className="mt-1 flex items-center gap-2 text-sm font-semibold text-blue-900 sm:text-base">
-                      <Building2 className="h-4 w-4 shrink-0" />
-                      <span>{current.company}</span>
+                    <div className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-blue-900 sm:mt-1 sm:gap-2 sm:text-base">
+                      <Building2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                      <span className="leading-snug">{current.company}</span>
                     </div>
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
                   {current.summary}
                 </p>
 
                 {/* Main Content Area: Highlights + Optional Side Portrait/Square Media */}
                 <div
-                  className={`mt-6 grid grid-cols-1 gap-6 ${
+                  className={`mt-4 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 ${
                     current.image && current.image.layout !== "landscape"
                       ? "md:grid-cols-12 md:items-start"
                       : ""

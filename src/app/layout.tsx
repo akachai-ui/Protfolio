@@ -1,7 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_SC, Prompt } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0f172a",
+};
 
 const inter = Inter({
   subsets: ["latin"],
@@ -44,7 +51,7 @@ export default function RootLayout({
       lang="th"
       className={`${inter.variable} ${prompt.variable} ${notoSansSC.variable}`}
     >
-      <body className="bg-executive-mesh text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-950">
+      <body className="bg-executive-mesh overflow-x-clip text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-950">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

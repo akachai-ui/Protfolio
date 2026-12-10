@@ -73,15 +73,15 @@ export function Hero() {
   return (
     <section
       id="portfolio"
-      className="relative flex min-h-screen w-full flex-col justify-center px-4 pt-[76px] pb-6 sm:px-6 lg:px-8"
+      className="relative flex w-full flex-col justify-center px-3.5 pt-[68px] pb-6 sm:min-h-screen sm:px-6 sm:pt-[76px] lg:px-8"
     >
-      <div className="flex w-full flex-col gap-4 sm:gap-5">
+      <div className="flex w-full flex-col gap-3.5 sm:gap-5">
         {/* Row 1: Full-Width Interactive Executive Bento Grid */}
-        <div className="grid w-full grid-cols-1 items-stretch gap-4 sm:gap-5 lg:grid-cols-12">
+        <div className="grid w-full grid-cols-1 items-stretch gap-3.5 sm:gap-5 lg:grid-cols-12">
           {/* Left Bento (4 cols): 3D Tilt Executive Navy Portrait Card */}
           <TiltCard
             maxTilt={3}
-            className="bento-reveal bg-executive-panel flex flex-col justify-between rounded-3xl p-5 text-white shadow-xl sm:p-6 lg:col-span-4"
+            className="bento-reveal bg-executive-panel flex flex-col justify-between rounded-2xl p-4 text-white shadow-xl sm:rounded-3xl sm:p-6 lg:col-span-4"
           >
             {/* Breathing Ambient Glow Orbs */}
             <div
@@ -93,38 +93,39 @@ export function Hero() {
               className="animate-ambient-reverse pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-sky-400/15 blur-3xl"
             />
 
-            <div className="relative z-10 flex flex-1 flex-col justify-center">
+            {/* Mobile: Compact Side-by-Side Executive ID Header | sm+: Full Square Portrait Card */}
+            <div className="relative z-10 flex flex-1 flex-row items-center gap-3.5 sm:flex-col sm:items-stretch sm:justify-center sm:gap-0">
               {/* Crisp 1:1 Square Frame matching original profile.jpeg proportions */}
-              <div className="group relative mx-auto aspect-square w-full max-w-[270px] overflow-hidden rounded-2xl border-2 border-white/20 bg-slate-200 shadow-xl xl:max-w-[300px]">
+              <div className="group relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-white/25 bg-slate-200 shadow-lg sm:mx-auto sm:h-auto sm:w-full sm:max-w-[270px] sm:aspect-square sm:shadow-xl xl:max-w-[300px]">
                 <Image
                   src={profile.avatarSrc}
                   alt={h.card.displayName}
                   fill
-                  sizes="(max-width: 1024px) 280px, 300px"
+                  sizes="(max-width: 640px) 96px, (max-width: 1024px) 280px, 300px"
                   preload={true}
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
 
-              <div className="mt-4">
-                <p className="text-xs font-semibold tracking-[0.18em] text-blue-200 uppercase">
+              <div className="min-w-0 flex-1 sm:mt-4 sm:flex-none">
+                <p className="text-[10px] font-semibold tracking-[0.16em] text-blue-200 uppercase sm:text-xs sm:tracking-[0.18em]">
                   {h.card.eyebrow}
                 </p>
-                <h2 className="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
+                <h2 className="mt-0.5 truncate text-lg font-bold tracking-tight text-white sm:mt-1 sm:text-2xl">
                   {h.card.displayName}
                 </h2>
-                <p className="text-sm font-medium text-blue-200/90">
+                <p className="truncate text-xs font-medium text-blue-200/90 sm:text-sm">
                   {h.card.englishName}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-300">
+                <p className="mt-0.5 line-clamp-2 text-[11px] text-slate-300 sm:text-xs">
                   {h.card.subtitle}
                 </p>
               </div>
             </div>
 
             {/* Direct Contact with 1-Click Quick Copy inside Dark Bento */}
-            <div className="relative z-10 mt-4 grid grid-cols-1 gap-2 border-t border-white/15 pt-3.5 text-xs text-slate-200 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="flex items-center justify-between gap-1 rounded-xl bg-white/6 px-3 py-2 transition-colors hover:bg-white/12">
+            <div className="relative z-10 mt-3.5 grid grid-cols-1 gap-2 border-t border-white/15 pt-3 text-xs text-slate-200 sm:mt-4 sm:grid-cols-2 sm:pt-3.5 lg:grid-cols-1">
+              <div className="flex min-h-[40px] items-center justify-between gap-1 rounded-xl bg-white/8 px-3 py-1.5 transition-colors hover:bg-white/12">
                 <a
                   href={profile.phoneHref}
                   className="flex min-w-0 items-center gap-2 hover:text-white"
@@ -138,7 +139,7 @@ export function Hero() {
                   type="button"
                   onClick={() => copyText("phone", profile.phoneDisplay)}
                   aria-label="Copy phone number"
-                  className="shrink-0 cursor-pointer rounded-md p-1 text-blue-200/80 transition-colors hover:bg-white/15 hover:text-white"
+                  className="shrink-0 cursor-pointer rounded-md p-1.5 text-blue-200/80 transition-colors active:scale-95 hover:bg-white/15 hover:text-white"
                 >
                   {copiedKey === "phone" ? (
                     <Check className="h-3.5 w-3.5 text-emerald-300" />
@@ -148,7 +149,7 @@ export function Hero() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-1 rounded-xl bg-white/6 px-3 py-2 transition-colors hover:bg-white/12">
+              <div className="flex min-h-[40px] items-center justify-between gap-1 rounded-xl bg-white/8 px-3 py-1.5 transition-colors hover:bg-white/12">
                 <a
                   href={profile.emailHref}
                   className="flex min-w-0 items-center gap-2 hover:text-white"
@@ -160,7 +161,7 @@ export function Hero() {
                   type="button"
                   onClick={() => copyText("email", profile.email)}
                   aria-label="Copy email address"
-                  className="shrink-0 cursor-pointer rounded-md p-1 text-blue-200/80 transition-colors hover:bg-white/15 hover:text-white"
+                  className="shrink-0 cursor-pointer rounded-md p-1.5 text-blue-200/80 transition-colors active:scale-95 hover:bg-white/15 hover:text-white"
                 >
                   {copiedKey === "email" ? (
                     <Check className="h-3.5 w-3.5 text-emerald-300" />
@@ -173,35 +174,35 @@ export function Hero() {
           </TiltCard>
 
           {/* Right Bento Stack (8 cols) */}
-          <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-8">
+          <div className="flex flex-col gap-3.5 sm:gap-5 lg:col-span-8">
             {/* Top Main Spotlight Hero Card */}
-            <SpotlightCard className="bento-reveal bento-delay-1 executive-card flex flex-1 flex-col justify-between rounded-3xl p-6 sm:p-7 lg:p-8">
+            <SpotlightCard className="bento-reveal bento-delay-1 executive-card flex flex-1 flex-col justify-between rounded-2xl p-4 sm:rounded-3xl sm:p-7 lg:p-8">
               <div className="bg-executive-gradient absolute inset-x-0 top-0 z-10 h-1.5" />
 
               <div className="relative z-10">
                 {/* Live Radar-Ping Status Pill */}
-                <div className="inline-flex items-center gap-2 rounded-full border border-blue-900/15 bg-blue-50/90 px-3.5 py-1 text-xs font-medium text-blue-950">
-                  <span className="relative flex h-2.5 w-2.5">
+                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-900/15 bg-blue-50/90 px-3 py-1 text-[11px] font-medium text-blue-950 sm:px-3.5 sm:text-xs">
+                  <span className="relative flex h-2 w-2 shrink-0 sm:h-2.5 sm:w-2.5">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600 sm:h-2.5 sm:w-2.5" />
                   </span>
-                  <span>{h.badge}</span>
+                  <span className="truncate">{h.badge}</span>
                 </div>
 
-                <h1 className="text-executive-gradient mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+                <h1 className="text-executive-gradient mt-3 text-3xl font-bold tracking-tight sm:mt-4 sm:text-5xl lg:text-6xl">
                   {h.title}
                 </h1>
 
-                <p className="mt-3 max-w-3xl text-sm font-semibold leading-relaxed text-blue-950 sm:text-lg">
+                <p className="mt-2 max-w-3xl text-sm font-semibold leading-relaxed text-blue-950 sm:mt-3 sm:text-lg">
                   {h.roleLine}
                 </p>
 
                 {/* Interactive Hover Focus Pills */}
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                   {h.card.focusTags.map((tag) => (
                     <span
                       key={tag}
-                      className="cursor-default rounded-full border border-blue-900/12 bg-blue-50/80 px-3.5 py-1 text-xs font-medium text-blue-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-800/30 hover:bg-blue-100/80 hover:shadow-2xs"
+                      className="cursor-default rounded-full border border-blue-900/12 bg-blue-50/80 px-3 py-1 text-[11px] font-medium text-blue-900 transition-all duration-200 sm:px-3.5 sm:text-xs hover:-translate-y-0.5 hover:border-blue-800/30 hover:bg-blue-100/80 hover:shadow-2xs"
                     >
                       {tag}
                     </span>
@@ -209,50 +210,50 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 4 Tactile Contact Action Buttons */}
-              <div className="relative z-10 mt-6 border-t border-slate-200/80 pt-5">
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              {/* Tactile Contact Action Buttons (Clean 2-Col + Full-Width PDF on Mobile) */}
+              <div className="relative z-10 mt-5 border-t border-slate-200/80 pt-4 sm:mt-6 sm:pt-5">
+                <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <a
                     href={profile.phoneHref}
-                    className="bg-executive-gradient btn-shimmer inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0"
+                    className="bg-executive-gradient btn-shimmer inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 active:scale-[0.98] sm:min-h-0 sm:px-4 sm:text-sm hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    <Phone className="h-4 w-4" />
-                    <span>{h.actions.call}</span>
+                    <Phone className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{h.actions.call}</span>
                   </a>
 
                   <a
                     href={profile.emailHref}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300/90 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-900/35 hover:bg-blue-50/50 hover:shadow-xs active:translate-y-0"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-300/90 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-all duration-200 active:scale-[0.98] sm:min-h-0 sm:px-4 sm:text-sm hover:-translate-y-0.5 hover:border-blue-900/35 hover:bg-blue-50/50 hover:shadow-xs"
                   >
-                    <Mail className="h-4 w-4 text-blue-900" />
-                    <span>{h.actions.email}</span>
+                    <Mail className="h-4 w-4 shrink-0 text-blue-900" />
+                    <span className="truncate">{h.actions.email}</span>
                   </a>
 
                   <a
                     href={profile.lineHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#06C755]/25 bg-[#06C755]/10 px-4 py-2.5 text-sm font-semibold text-emerald-950 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#06C755]/16 hover:shadow-xs active:translate-y-0"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#06C755]/25 bg-[#06C755]/10 px-3.5 py-2.5 text-xs font-semibold text-emerald-950 transition-all duration-200 active:scale-[0.98] sm:min-h-0 sm:px-4 sm:text-sm hover:-translate-y-0.5 hover:bg-[#06C755]/16 hover:shadow-xs"
                   >
-                    <LineIcon className="h-5 w-5 shrink-0" />
-                    <span>{h.actions.line}</span>
+                    <LineIcon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+                    <span className="truncate">{h.actions.line}</span>
                   </a>
 
                   <button
                     type="button"
                     onClick={() => setWechatOpen(true)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#07C160]/25 bg-[#07C160]/10 px-4 py-2.5 text-sm font-semibold text-emerald-950 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#07C160]/16 hover:shadow-xs active:translate-y-0"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#07C160]/25 bg-[#07C160]/10 px-3.5 py-2.5 text-xs font-semibold text-emerald-950 transition-all duration-200 active:scale-[0.98] sm:min-h-0 sm:px-4 sm:text-sm hover:-translate-y-0.5 hover:bg-[#07C160]/16 hover:shadow-xs"
                   >
-                    <WeChatIcon className="h-5 w-5 shrink-0" />
-                    <span>{h.actions.wechat}</span>
+                    <WeChatIcon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+                    <span className="truncate">{h.actions.wechat}</span>
                   </button>
 
                   <a
                     href={getResumePdfHref(locale)}
                     download={getResumePdfFilename(locale)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-blue-900/25 bg-blue-50/90 px-4 py-2.5 text-sm font-semibold text-blue-950 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-900/45 hover:bg-blue-100/80 hover:shadow-xs active:translate-y-0"
+                    className="col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-blue-900/25 bg-blue-50/90 px-4 py-2.5 text-xs font-bold text-blue-950 transition-all duration-200 active:scale-[0.98] sm:col-span-1 sm:min-h-0 sm:text-sm sm:font-semibold hover:-translate-y-0.5 hover:border-blue-900/45 hover:bg-blue-100/80 hover:shadow-xs"
                   >
-                    <Download className="h-4 w-4 text-blue-900" />
+                    <Download className="h-4 w-4 shrink-0 text-blue-900" />
                     <span>{resumeLabel}</span>
                   </a>
                 </div>
@@ -260,58 +261,58 @@ export function Hero() {
             </SpotlightCard>
 
             {/* 4 Spotlight Personal Detail Tiles */}
-            <dl className="bento-reveal bento-delay-2 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4">
-              <SpotlightCard className="executive-card group flex items-center gap-3 rounded-2xl p-4">
-                <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900 ring-1 ring-blue-900/10 transition-transform duration-300 group-hover:scale-110">
+            <dl className="bento-reveal bento-delay-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-4">
+              <SpotlightCard className="executive-card group flex items-center gap-2.5 rounded-2xl p-3 sm:gap-3 sm:p-4">
+                <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900 ring-1 ring-blue-900/10 transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
                   <Calendar className="h-4 w-4" />
                 </div>
                 <div className="relative z-10 min-w-0">
-                  <dt className="text-xs font-medium text-slate-500">
+                  <dt className="text-[11px] font-medium text-slate-500 sm:text-xs">
                     {h.details.birthDateLabel}
                   </dt>
-                  <dd className="mt-0.5 truncate text-sm font-bold text-slate-900">
+                  <dd className="mt-0.5 text-xs font-bold leading-snug text-slate-900 sm:truncate sm:text-sm">
                     {h.details.birthDateValue}
                   </dd>
                 </div>
               </SpotlightCard>
 
-              <SpotlightCard className="executive-card group flex items-center gap-3 rounded-2xl p-4">
-                <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900 ring-1 ring-blue-900/10 transition-transform duration-300 group-hover:scale-110">
+              <SpotlightCard className="executive-card group flex items-center gap-2.5 rounded-2xl p-3 sm:gap-3 sm:p-4">
+                <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900 ring-1 ring-blue-900/10 transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
                   <Cake className="h-4 w-4" />
                 </div>
                 <div className="relative z-10 min-w-0">
-                  <dt className="text-xs font-medium text-slate-500">
+                  <dt className="text-[11px] font-medium text-slate-500 sm:text-xs">
                     {h.details.ageLabel}
                   </dt>
-                  <dd className="mt-0.5 text-sm font-bold text-slate-900">
+                  <dd className="mt-0.5 text-xs font-bold text-slate-900 sm:text-sm">
                     {currentAge} {h.details.ageUnit}
                   </dd>
                 </div>
               </SpotlightCard>
 
-              <SpotlightCard className="executive-card group flex items-center gap-3 rounded-2xl p-4">
-                <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900 ring-1 ring-blue-900/10 transition-transform duration-300 group-hover:scale-110">
+              <SpotlightCard className="executive-card group flex items-center gap-2.5 rounded-2xl p-3 sm:gap-3 sm:p-4">
+                <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900 ring-1 ring-blue-900/10 transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
                   <Heart className="h-4 w-4" />
                 </div>
                 <div className="relative z-10 min-w-0">
-                  <dt className="text-xs font-medium text-slate-500">
+                  <dt className="text-[11px] font-medium text-slate-500 sm:text-xs">
                     {h.details.maritalStatusLabel}
                   </dt>
-                  <dd className="mt-0.5 text-sm font-bold text-slate-900">
+                  <dd className="mt-0.5 text-xs font-bold text-slate-900 sm:text-sm">
                     {h.details.maritalStatusValue}
                   </dd>
                 </div>
               </SpotlightCard>
 
-              <SpotlightCard className="executive-card group flex items-center gap-3 rounded-2xl p-4">
-                <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900 ring-1 ring-blue-900/10 transition-transform duration-300 group-hover:scale-110">
+              <SpotlightCard className="executive-card group flex items-center gap-2.5 rounded-2xl p-3 sm:gap-3 sm:p-4">
+                <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900 ring-1 ring-blue-900/10 transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
                   <Baby className="h-4 w-4" />
                 </div>
                 <div className="relative z-10 min-w-0">
-                  <dt className="text-xs font-medium text-slate-500">
+                  <dt className="text-[11px] font-medium text-slate-500 sm:text-xs">
                     {h.details.childrenLabel}
                   </dt>
-                  <dd className="mt-0.5 text-sm font-bold text-slate-900">
+                  <dd className="mt-0.5 text-xs font-bold text-slate-900 sm:text-sm">
                     {h.details.childrenValue}
                   </dd>
                 </div>
@@ -323,11 +324,11 @@ export function Hero() {
         {/* Row 2: Interactive Full-Width Education Timeline Bento Card */}
         <SpotlightCard
           id="education"
-          className="bento-reveal bento-delay-3 executive-card scroll-mt-24 rounded-3xl p-5 sm:p-6"
+          className="bento-reveal bento-delay-3 executive-card scroll-mt-20 rounded-2xl p-4 sm:scroll-mt-24 sm:rounded-3xl sm:p-6"
         >
           {/* Education Header Row */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
-            <div className="flex items-center gap-3">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200/80 pb-3.5 sm:gap-3 sm:pb-4">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="bg-executive-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-xs">
                 <GraduationCap className="h-5 w-5" />
               </div>
@@ -335,18 +336,20 @@ export function Hero() {
                 <h2 className="text-base font-bold text-slate-900 sm:text-lg">
                   {edu.title}
                 </h2>
-                <p className="text-xs text-slate-500">{edu.eyebrow}</p>
+                <p className="text-[11px] text-slate-500 sm:text-xs">
+                  {edu.eyebrow}
+                </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900 ring-1 ring-blue-900/15">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-900 ring-1 ring-blue-900/15 sm:text-xs">
               <Award className="h-3.5 w-3.5" />
               <span>{edu.highestBadge}</span>
             </span>
           </div>
 
           {/* Tier 1: Interactive 3-Step Higher Education Timeline */}
-          <div className="relative z-10 mt-5">
-            {/* Interactive Animated Horizontal Connector Rail */}
+          <div className="relative z-10 mt-4 sm:mt-5">
+            {/* Desktop Horizontal Connector Rail */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-3.5 right-[16.66%] left-[16.66%] hidden h-1 overflow-hidden rounded-full bg-slate-200/90 lg:block"
@@ -357,7 +360,13 @@ export function Hero() {
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            {/* Mobile Vertical Left Timeline Rail */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-3 bottom-4 left-[7px] w-0.5 rounded-full bg-blue-900/15 lg:hidden"
+            />
+
+            <div className="grid grid-cols-1 gap-3.5 pl-6 sm:gap-4 lg:grid-cols-3 lg:pl-0">
               {higherItems.map((item, idx) => {
                 const isActive = activeEduIndex === idx;
                 return (
@@ -365,12 +374,20 @@ export function Hero() {
                     key={`${item.period}-${item.level}`}
                     onMouseEnter={() => setActiveEduIndex(idx)}
                     onClick={() => setActiveEduIndex(idx)}
-                    className="group flex cursor-pointer flex-col"
+                    className="group relative flex cursor-pointer flex-col"
                   >
+                    {/* Mobile Timeline Dot */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-2 -left-[22px] h-3 w-3 rounded-full border-2 border-white shadow-xs transition-colors lg:hidden ${
+                        isActive ? "bg-blue-700" : "bg-blue-900/35"
+                      }`}
+                    />
+
                     {/* Interactive Timeline Year Node */}
-                    <div className="relative z-10 mb-3 flex items-center lg:justify-center">
+                    <div className="relative z-10 mb-2 flex items-center sm:mb-3 lg:justify-center">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold transition-all duration-300 ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[11px] font-bold transition-all duration-300 sm:px-3.5 sm:py-1 sm:text-xs ${
                           isActive
                             ? "bg-executive-gradient scale-105 text-white shadow-md"
                             : "border border-blue-900/20 bg-white text-blue-950 group-hover:border-blue-800/40"
@@ -383,13 +400,13 @@ export function Hero() {
 
                     {/* Interactive Degree Card */}
                     <article
-                      className={`flex flex-1 items-start gap-3.5 rounded-2xl border p-4 transition-all duration-300 ${
+                      className={`flex flex-1 items-start gap-3 rounded-2xl border p-3.5 transition-all duration-300 sm:gap-3.5 sm:p-4 ${
                         isActive
-                          ? "-translate-y-1 border-blue-800/35 bg-white shadow-md ring-1 ring-blue-900/10"
+                          ? "border-blue-800/35 bg-white shadow-md ring-1 ring-blue-900/10 lg:-translate-y-1"
                           : "border-slate-200/80 bg-slate-50/55 hover:border-blue-900/20 hover:bg-white"
                       }`}
                     >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white p-1 shadow-2xs transition-transform duration-300 group-hover:scale-105">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white p-1 shadow-2xs transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
                         <Image
                           src={item.logoSrc}
                           alt={item.institution}
@@ -406,7 +423,7 @@ export function Hero() {
                           {item.institution}
                         </p>
                         {item.major && (
-                          <p className="mt-1.5 text-xs font-semibold text-blue-900">
+                          <p className="mt-1 text-xs font-semibold text-blue-900 sm:mt-1.5">
                             {item.majorLabel}: {item.major}
                           </p>
                         )}

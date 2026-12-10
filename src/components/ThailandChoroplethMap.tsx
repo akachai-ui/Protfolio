@@ -105,7 +105,7 @@ export function ThailandChoroplethMap({
           role="img"
           aria-label="Interactive Thailand 77-Province B2B Heatmap"
           className={`w-auto select-none ${
-            isExpanded ? "h-[355px]" : "h-[285px]"
+            isExpanded ? "h-[310px] sm:h-[355px]" : "h-[240px] sm:h-[285px]"
           }`}
         >
           {/* 77 Real Province Polygons */}
@@ -129,6 +129,7 @@ export function ThailandChoroplethMap({
                 onMouseEnter={() => setHoveredTh(prov.th)}
                 onMouseLeave={() => setHoveredTh(null)}
                 onClick={() => {
+                  setHoveredTh(prov.th);
                   if (!provRegion) return;
                   onSelectRegion(
                     activeRegion === provRegion ? "all" : provRegion

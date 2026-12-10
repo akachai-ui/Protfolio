@@ -127,48 +127,48 @@ export function ExecutiveFooter() {
             </div>
 
             {/* Direct Contact Buttons */}
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
               <a
                 href={profile.phoneHref}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-900 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-blue-50 sm:text-sm"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-xs font-bold text-slate-900 shadow-sm transition-all active:scale-[0.98] sm:min-h-0 sm:px-4 sm:text-sm hover:-translate-y-0.5 hover:bg-blue-50"
               >
-                <Phone className="h-4 w-4 text-blue-900" />
-                <span>{footer.callBtn}</span>
+                <Phone className="h-4 w-4 shrink-0 text-blue-900" />
+                <span className="truncate">{footer.callBtn}</span>
               </a>
 
               <a
                 href={profile.emailHref}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-white/18 sm:text-sm"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white transition-all active:scale-[0.98] sm:min-h-0 sm:px-4 sm:text-sm hover:-translate-y-0.5 hover:bg-white/18"
               >
-                <Mail className="h-4 w-4 text-sky-300" />
-                <span>{footer.emailBtn}</span>
+                <Mail className="h-4 w-4 shrink-0 text-sky-300" />
+                <span className="truncate">{footer.emailBtn}</span>
               </a>
 
               <a
                 href={profile.lineHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#06C755]/40 bg-[#06C755]/18 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#06C755]/28 sm:text-sm"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#06C755]/40 bg-[#06C755]/18 px-3.5 py-2.5 text-xs font-semibold text-white transition-all active:scale-[0.98] sm:min-h-0 sm:px-4 sm:text-sm hover:-translate-y-0.5 hover:bg-[#06C755]/28"
               >
                 <LineIcon className="h-4 w-4 shrink-0" />
-                <span>{footer.lineBtn}</span>
+                <span className="truncate">{footer.lineBtn}</span>
               </a>
 
               <button
                 type="button"
                 onClick={() => setWechatOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#07C160]/40 bg-[#07C160]/18 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#07C160]/28 sm:text-sm"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#07C160]/40 bg-[#07C160]/18 px-3.5 py-2.5 text-xs font-semibold text-white transition-all active:scale-[0.98] sm:min-h-0 sm:px-4 sm:text-sm hover:-translate-y-0.5 hover:bg-[#07C160]/28"
               >
                 <WeChatIcon className="h-4 w-4 shrink-0" />
-                <span>{footer.wechatBtn}</span>
+                <span className="truncate">{footer.wechatBtn}</span>
               </button>
 
               <a
                 href={getResumePdfHref(locale)}
                 download={getResumePdfFilename(locale)}
-                className="inline-flex items-center gap-2 rounded-xl border border-sky-300/40 bg-sky-400/18 px-4 py-2.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-sky-400/28 sm:text-sm"
+                className="col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-sky-300/40 bg-sky-400/18 px-4 py-2.5 text-xs font-bold text-white transition-all active:scale-[0.98] sm:col-span-1 sm:min-h-0 sm:text-sm hover:-translate-y-0.5 hover:bg-sky-400/28"
               >
-                <Download className="h-4 w-4 text-sky-200" />
+                <Download className="h-4 w-4 shrink-0 text-sky-200" />
                 <span>{resumeTranslations[locale].downloadButtonLabel}</span>
               </a>
             </div>

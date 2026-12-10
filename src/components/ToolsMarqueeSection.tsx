@@ -176,11 +176,11 @@ export function ToolsMarqueeSection() {
         ) : (
           /* Mode B: Static Filterable All-Tools Grid for HR Quick Scan */
           <div className="space-y-2.5">
-            <div className="flex flex-wrap gap-1.5">
+            <div className="no-scrollbar -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
-                className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                className={`shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-all active:scale-95 sm:px-2.5 sm:py-1 ${
                   selectedCategory === "all"
                     ? "bg-executive-gradient text-white shadow-xs"
                     : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-800/30 hover:bg-white"
@@ -193,7 +193,7 @@ export function ToolsMarqueeSection() {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                  className={`shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-all active:scale-95 sm:px-2.5 sm:py-1 ${
                     selectedCategory === cat
                       ? "bg-executive-gradient text-white shadow-xs"
                       : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-800/30 hover:bg-white"

@@ -71,12 +71,12 @@ export function FloatingHrDock() {
 
   if (minimized) {
     return (
-      <div className="no-print fixed right-4 bottom-4 z-40 sm:right-5 sm:bottom-5">
+      <div className="no-print fixed right-4 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-40 sm:right-5 sm:bottom-5">
         <button
           type="button"
           onClick={() => setMinimized(false)}
           aria-label={copy.expand}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-slate-900/95 px-4 py-2.5 text-xs font-bold text-white shadow-[0_12px_32px_rgba(15,23,42,0.34)] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:bg-slate-800"
+          className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-slate-900/95 px-4 py-2.5 text-xs font-bold text-white shadow-[0_12px_32px_rgba(15,23,42,0.34)] backdrop-blur-xl transition-all active:scale-95 hover:-translate-y-0.5 hover:bg-slate-800"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -92,9 +92,9 @@ export function FloatingHrDock() {
   return (
     <aside
       aria-label={copy.ariaLabel}
-      className="no-print fixed inset-x-3 bottom-3.5 z-40 mx-auto max-w-md sm:inset-x-auto sm:right-5 sm:bottom-5 sm:mx-0 sm:max-w-none"
+      className="no-print fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md sm:inset-x-auto sm:right-5 sm:bottom-5 sm:mx-0 sm:max-w-none"
     >
-      <div className="rounded-2xl border border-white/18 bg-slate-900/92 p-1.5 shadow-[0_16px_42px_rgba(15,23,42,0.36)] ring-1 ring-blue-950/20 backdrop-blur-xl">
+      <div className="rounded-2xl border border-white/18 bg-slate-900/94 p-1.5 shadow-[0_16px_42px_rgba(15,23,42,0.38)] ring-1 ring-blue-950/20 backdrop-blur-xl">
         {/* Compact Header Strip on Desktop for Instant HR Clarity */}
         <div className="mb-1 hidden items-center justify-between px-2 pt-0.5 sm:flex">
           <div className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold tracking-wide text-blue-100/90">
@@ -123,7 +123,7 @@ export function FloatingHrDock() {
             target="_blank"
             rel="noopener noreferrer"
             title={copy.lineTitle}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#06C755] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#05b54d] hover:shadow-md active:translate-y-0 sm:px-3.5 sm:py-2"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#06C755] px-2.5 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 active:scale-[0.97] hover:-translate-y-0.5 hover:bg-[#05b54d] hover:shadow-md sm:min-h-0 sm:px-3.5 sm:py-2"
           >
             <LineIcon className="h-[18px] w-[18px] shrink-0 rounded-[5px] ring-1 ring-white/45" />
             <span className="whitespace-nowrap">{copy.line}</span>
@@ -133,7 +133,7 @@ export function FloatingHrDock() {
           <a
             href={profile.phoneHref}
             title={copy.callTitle}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-xs font-bold text-slate-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md active:translate-y-0 sm:px-3.5 sm:py-2"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-white px-2.5 py-2 text-xs font-bold text-slate-900 shadow-sm transition-all duration-200 active:scale-[0.97] hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md sm:min-h-0 sm:px-3.5 sm:py-2"
           >
             <Phone className="h-4 w-4 shrink-0 text-blue-900" />
             <span className="whitespace-nowrap">{copy.call}</span>
@@ -144,7 +144,7 @@ export function FloatingHrDock() {
             href={getResumePdfHref(locale)}
             download={getResumePdfFilename(locale)}
             title={copy.pdfTitle}
-            className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-500 hover:to-sky-400 hover:shadow-md active:translate-y-0 sm:px-4 sm:py-2"
+            className="btn-shimmer inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-2.5 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 active:scale-[0.97] hover:-translate-y-0.5 hover:from-blue-500 hover:to-sky-400 hover:shadow-md sm:min-h-0 sm:px-4 sm:py-2"
           >
             <FileDown className="h-4 w-4 shrink-0" />
             <span className="whitespace-nowrap">{copy.pdf}</span>

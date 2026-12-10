@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -32,11 +32,32 @@ function parseLocale(val: string | null): Locale | null {
   return null;
 }
 
+// 210mm x 297mm at 96 CSS DPI
+const A4_WIDTH_PX = 793.7;
+const A4_HEIGHT_PX = 1122.5;
+
 export function ResumeSheet() {
   const searchParams = useSearchParams();
   const urlLocale = parseLocale(searchParams.get("lang"));
   const { locale: ctxLocale, setLocale } = useLanguage();
   const [overrideLocale, setOverrideLocale] = useState<Locale | null>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [sheetScale, setSheetScale] = useState(1);
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const updateScale = () => {
+      const available = el.clientWidth;
+      if (available > 0) {
+        setSheetScale(available < A4_WIDTH_PX ? available / A4_WIDTH_PX : 1);
+      }
+    };
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const activeLocale: Locale = overrideLocale ?? urlLocale ?? ctxLocale;
   const r = resumeTranslations[activeLocale];
@@ -49,12 +70,12 @@ export function ResumeSheet() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-200/85 py-6 print:min-h-0 print:bg-white print:py-0">
+    <div className="min-h-screen bg-slate-200/85 px-3 py-4 sm:px-4 sm:py-6 print:min-h-0 print:bg-white print:p-0">
       {/* Top Interactive Toolbar (Hidden when printing/exporting PDF) */}
-      <div className="no-print mx-auto mb-4 flex w-full max-w-[210mm] flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-2.5 shadow-sm backdrop-blur-md">
+      <div className="no-print mx-auto mb-3.5 flex w-full max-w-[210mm] flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur-md sm:mb-4 sm:gap-3 sm:px-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-950"
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors active:scale-95 hover:bg-blue-50 hover:text-blue-950"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>{r.toolbarBack}</span>
@@ -69,7 +90,7 @@ export function ResumeSheet() {
                 key={opt.code}
                 type="button"
                 onClick={() => handleSwitchLocale(opt.code)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                   on
                     ? "bg-executive-gradient text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -86,11 +107,11 @@ export function ResumeSheet() {
         </div>
 
         {/* Download Static PDF + Print Controls */}
-        <div className="flex items-center gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
           <a
             href={getResumePdfHref(activeLocale)}
             download={getResumePdfFilename(activeLocale)}
-            className="bg-executive-gradient inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
+            className="bg-executive-gradient inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-opacity active:scale-95 sm:min-h-0 hover:opacity-95"
           >
             <Download className="h-3.5 w-3.5" />
             <span>{r.toolbarDownload}</span>
@@ -98,7 +119,7 @@ export function ResumeSheet() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 active:scale-95 sm:min-h-0 hover:bg-slate-50"
           >
             <Printer className="h-3.5 w-3.5 text-blue-900" />
             <span>{r.toolbarPrint}</span>
@@ -106,8 +127,22 @@ export function ResumeSheet() {
         </div>
       </div>
 
-      {/* Exact Single-Page A4 Executive Navy Resume Sheet (210mm x 297mm) */}
-      <article className="mx-auto flex h-[297mm] w-[210mm] flex-col overflow-hidden bg-white text-slate-800 shadow-2xl print:h-[297mm] print:w-[210mm] print:shadow-none">
+      {/* Responsive Screen-Scale Wrapper (Exact 1:1 210mm x 297mm on Print) */}
+      <div
+        ref={frameRef}
+        className="mx-auto w-full max-w-[210mm] overflow-hidden rounded-lg shadow-2xl sm:rounded-none print:!h-[297mm] print:!w-[210mm] print:!max-w-none print:overflow-visible print:rounded-none print:shadow-none"
+        style={{
+          height: sheetScale < 1 ? `${A4_HEIGHT_PX * sheetScale}px` : "297mm",
+        }}
+      >
+        {/* Exact Single-Page A4 Executive Navy Resume Sheet (210mm x 297mm) */}
+        <article
+          style={{
+            transform: sheetScale < 1 ? `scale(${sheetScale})` : undefined,
+            transformOrigin: "top left",
+          }}
+          className="flex h-[297mm] w-[210mm] flex-col overflow-hidden bg-white text-slate-800 print:!h-[297mm] print:!w-[210mm] print:!transform-none"
+        >
         {/* Top Executive Navy Header Banner */}
         <header className="bg-executive-panel flex items-center justify-between gap-5 px-[9mm] py-[6mm] text-white">
           <div className="flex min-w-0 items-center gap-4">
@@ -348,6 +383,7 @@ export function ResumeSheet() {
           </main>
         </div>
       </article>
+      </div>
     </div>
   );
 }
