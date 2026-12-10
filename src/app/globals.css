@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-prompt), var(--font-noto-sc), sans-serif;
+
+  /* Executive Navy Design Tokens */
+  --color-navy-950: #0b1221;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e3a8a;
+  --color-navy-700: #1d4ed8;
+  --color-navy-600: #2563eb;
+  --color-pearl-50: #f8fafc;
+  --color-pearl-100: #f1f5f9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Polite Executive Navy Ambient Mesh Background */
+.bg-executive-mesh {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(219, 234, 254, 0.72) 0px, transparent 42%),
+    radial-gradient(at 100% 10%, rgba(226, 232, 240, 0.7) 0px, transparent 40%),
+    radial-gradient(at 85% 85%, rgba(219, 234, 254, 0.45) 0px, transparent 45%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 48%, #f8fafc 100%);
+  background-attachment: fixed;
+}
+
+/* Executive Navy Primary Gradient */
+.bg-executive-gradient {
+  background-image: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+}
+
+/* Subtle Executive Banner Gradient */
+.bg-executive-panel {
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(59, 130, 246, 0.25), transparent 45%),
+    radial-gradient(circle at 90% 85%, rgba(30, 58, 138, 0.45), transparent 50%),
+    linear-gradient(135deg, #0b1221 0%, #0f172a 55%, #172554 100%);
+}
+
+/* Executive Navy Gradient Text */
+.text-executive-gradient {
+  background-image: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Refined Elevated Surface Card */
+.executive-card {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.executive-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(30, 58, 138, 0.22);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), 0 18px 34px -12px rgba(30, 58, 138, 0.16);
+}
+
+/* Cursor-Following Spotlight Surface */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(37, 99, 235, 0.1),
+    transparent 60%
+  );
+}
+
+.spotlight-surface-dark::before {
+  background: radial-gradient(
+    440px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(96, 165, 250, 0.22),
+    transparent 58%
+  );
+}
+
+/* Sleek Diagonal Shimmer on Primary Buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* Staggered Bento Reveal Animation */
+@keyframes bento-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bento-reveal {
+  animation: bento-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bento-delay-1 {
+  animation-delay: 80ms;
+}
+
+.bento-delay-2 {
+  animation-delay: 160ms;
+}
+
+.bento-delay-3 {
+  animation-delay: 240ms;
+}
+
+/* Gentle Ambient Orb Drift */
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 12px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(10px, -10px, 0) scale(0.96);
+  }
+}
+
+.animate-ambient-slow {
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+}
+
+.animate-ambient-reverse {
+  animation: ambient-drift 18s ease-in-out infinite alternate-reverse;
+}
+
+/* Subtle Modal Pop-In */
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Infinite Dual-Row Marquee for Tools Stack Dock */
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-left 36s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-right 54s linear infinite;
+}
+
+.marquee-row:hover .marquee-track-left,
+.marquee-row:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+.marquee-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-reveal,
+  .animate-ambient-slow,
+  .animate-ambient-reverse,
+  .animate-modal-pop,
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none !important;
+  }
+
+  .executive-card,
+  .btn-shimmer::after {
+    transition: none !important;
+  }
+}
