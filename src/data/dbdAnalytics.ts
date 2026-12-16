@@ -205,7 +205,7 @@ export interface DbdCopy {
 export const dbdTranslations: Record<Locale, DbdCopy> = {
   th: {
     eyebrow: "Sales Intelligence & Prospecting · 390,924 นิติบุคคล",
-    title: "ทักษะของฉันสำหรับงานขาย",
+    title: "การวิเคราะห์กลุ่มลูกค้าเป้าหมาย",
     subtitle:
       "การวิเคราะห์ตลาดและวางแผนกลยุทธ์งานขายเชิงรุก ผ่านการคัดกรองกลุ่มลูกค้าเป้าหมาย",
     pdpaBadge: "คลีน 164 → 77 จังหวัด · PDPA Safe",
@@ -316,7 +316,7 @@ export const dbdTranslations: Record<Locale, DbdCopy> = {
 
   en: {
     eyebrow: "Sales Intelligence & Prospecting · 390,924 Companies",
-    title: "My Skills for Sales",
+    title: "Target Customer Analysis",
     subtitle:
       "Strategic Sales Planning & Data-Driven Target Account Segmentation",
     pdpaBadge: "Cleaned 164 → 77 Provinces · PDPA Safe",
@@ -427,7 +427,7 @@ export const dbdTranslations: Record<Locale, DbdCopy> = {
 
   zh: {
     eyebrow: "B2B 销售分析与客户开发 · 390,924 家企业",
-    title: "我的销售实战技能",
+    title: "目标客户群分析",
     subtitle:
       "基于目标客户精准分层的销售分析与市场拓展规划",
     pdpaBadge: "已清洗 164 → 77 府 · 符合 PDPA",
